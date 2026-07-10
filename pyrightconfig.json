@@ -1,0 +1,15 @@
+{
+  "reportDuplicateImport": "information",
+  "reportFunctionMemberAccess": "information",
+  "reportIncompatibleVariableOverride": "warning",
+  "reportMissingParameterType": "none",
+  "reportMissingTypeArgument": "none",
+  "reportPrivateUsage": "information",
+  "reportUnnecessaryCast": "information",
+  "reportUnusedImport": "none",
+  "reportUnusedClass": "warning",
+  "reportUnusedFunction": "warning",
+  "reportUnusedVariable": "none",
+  "reportUnnecessaryTypeIgnoreComment": "none",
+  "exclude": ["auto-attack"],
+}

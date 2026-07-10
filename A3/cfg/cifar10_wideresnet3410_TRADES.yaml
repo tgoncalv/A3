@@ -1,0 +1,373 @@
+# List of all A3's arguments with its default values
+
+#########################
+# Environment arguments #
+#########################
+# Path to the yaml configuration file
+yaml: A3/cfg/cifar10_wideresnet3410_TRADES.yaml
+model_name: A3
+model_subname: TRADES_v0
+seed: 42
+debug: False
+
+##########
+# Output #
+##########
+# Path of the output folder
+output: NO_DEFAULT
+# Set logging level (see https://docs.python.org/3/library/logging.html#logging-levels)
+logging: INFO
+# Path to logging/tensorboard output folder
+logger_dir: logs
+tensorboard_dir: runs
+# Interval in epochs at which the model is saved
+save_interval: 100
+# Interval in epochs at which a test is run
+test_interval: 5
+# Whether to sample one time beforehand
+sample_first: False
+sample_gradcam: False
+# Interval in epochs at which intermediate features are saved. Set to
+# `-1` to deactivate.
+sample_interval: -1
+# Set the level of sampling. Level 0 only saves most essential features,
+# while level 3 saves much more features.
+sample_level: 0
+# Whether to save all stats (loss, accuracy,...) sample-wise.
+save_all_stats: False
+mask_stats: False
+conf_stats: False
+conf_stats_full: False
+
+#########################
+# Model characteristics #
+#########################
+# Maximum number of epoch
+max_epoch: 100
+base_classifier: WideResNet-34-10
+normalize: True
+# Pretrained cls
+pretrain_cls: False
+pretrain_weight_path: checkpoints/pretrain_cls
+pretrain_weight: pv0-0
+pretrain_epochs: 100
+# A3M Finetuning mode
+finetune_a3m: False
+finetune_a3m_epochs: 100
+
+use_a3m: True
+a3m_components:
+  a3m_kernel: 1
+  a3m_bias: True
+  a3m_alpha: False
+  backprop: True
+  keepstats: False
+
+# configuration for Activation Amplification and Attenuation Module (A3M)
+A3M:
+  version: 0
+  n_iter: 1
+  gamma: 1
+  act: relu
+  apply_mean: sum
+  # hyperparmeters for Gumbel-Softmax mask (source: https://pytorch.org/docs/stable/generated/torch.nn.functional.gumbel_softmax.html)
+  tau: 0.1
+  hard: True
+  revert_mask: False
+  binary_mask: False
+  random_mask: False
+  amp_scale: 1
+
+###########
+# Attacks #
+###########
+# Attack model to use as an adversarial training strategy
+# (leave it blank if not used).
+adversarial_training: PGD_TRADES
+fast_test: True
+# Attack models to use during evaluation.
+attackers: [PGD20]
+# attackers: [FGSM, PGD20, PGD100, CWi, AutoAttack]
+# attackers: [SquareAttack, apgd_ce, apgd_t, fab_t]
+# attackers to use as ensemble evaluation
+ensemble_eval: [Clean, FGSM, PGD20, PGD100, CWi]
+# White-box model used during evaluation. Set to "self" to use the same as the trained model.
+attackers_whitebox: self
+attackers_whitebox_weights:
+
+# configuration for PGD
+PGD:
+  # projection norm: either an interger or 'inf'
+  p_norm: inf
+  # Type of function to use (only for inf-norm). Either "smooth", "mult" or "clamp".
+  p_method: clamp
+  # Limit of the p-Norm of the generated noise. Set it to -1 to disable this feature.
+  eps: 8
+  alpha: 0.01
+  alpha_rel: 0.25
+  num_iter: 10
+  random_start: True
+PGD_TRADES:
+  # projection norm: either an interger or 'inf'
+  p_norm: inf
+  # Type of function to use (only for inf-norm). Either "smooth", "mult" or "clamp".
+  p_method: clamp
+  # Limit of the p-Norm of the generated noise. Set it to -1 to disable this feature.
+  eps: 8
+  alpha: 0.01
+  alpha_rel: 0.25
+  num_iter: 10
+  random_start: True
+PGD_MART:
+  # projection norm: either an interger or 'inf'
+  p_norm: inf
+  # Type of function to use (only for inf-norm). Either "smooth", "mult" or "clamp".
+  p_method: clamp
+  # Limit of the p-Norm of the generated noise. Set it to -1 to disable this feature.
+  eps: 8
+  alpha: 0.01
+  alpha_rel: 0.25
+  num_iter: 10
+  random_start: True
+  beta: 6
+PGD20:
+  # projection norm: either an interger or 'inf'
+  p_norm: inf
+  # Type of function to use (only for inf-norm). Either "smooth", "mult" or "clamp".
+  p_method: clamp
+  # Limit of the p-Norm of the generated noise. Set it to -1 to disable this feature.
+  eps: 8
+  alpha: 0
+  alpha_rel: 0.1
+PGD100:
+  # projection norm: either an interger or 'inf'
+  p_norm: inf
+  # Type of function to use (only for inf-norm). Either "smooth", "mult" or "clamp".
+  p_method: clamp
+  # Limit of the p-Norm of the generated noise. Set it to -1 to disable this feature.
+  eps: 8
+  alpha: 0
+  alpha_rel: 0.1
+FGSM:
+  # projection norm: either an interger or 'inf'
+  p_norm: inf
+  # Type of function to use (only for inf-norm). Either "smooth", "mult" or "clamp".
+  p_method: clamp
+  # Limit of the p-Norm of the generated noise. Set it to -1 to disable this feature.
+  eps: 8
+# configuration for Carlini & Wagner.
+CW:
+  # Weight of the loss function.
+  c: 1.0
+  # Confidence of the adversarial examples.
+  kappa: 0.0
+  # Learning rate.
+  lr: 0.01
+  # Number of iterations to perform.
+  num_iter: 30
+  # Whether to stop early if the loss does not decrease.
+  early_stop: True
+CWi:
+  epsilon: 8
+  # Weight of the loss function.
+  c: 1.0
+  # Confidence of the adversarial examples.
+  kappa: 0.0
+  # Learning rate.
+  lr: 0.01
+  # Learning rate relative to epsilon. `lr` would be replaced by
+  # `lr_rel * epsilon` if `lr_rel` is positive
+  lr_rel: 0.1
+  # Number of iterations to perform.
+  num_iter: 30
+  # Whether to stop early if the loss does not decrease.
+  early_stop: True
+AutoAttack:
+  # Linf or L2
+  norm: Linf
+  eps: 8
+  # version "standard" or "plus"
+  version: standard
+SquareAttack:
+  # Linf or L2
+  norm: Linf
+  eps: 8
+apgd_ce:
+  # Linf or L2
+  norm: Linf
+  eps: 8
+apgd_t:
+  # Linf or L2
+  norm: Linf
+  eps: 8
+fab_t:
+  # Linf or L2
+  norm: Linf
+  eps: 8
+
+#############################
+# Optimizer characteristics #
+#############################
+# Optimizer names: Adam, AdamW, SGD
+optimizer_cls: 
+  name: SGD
+  lr: 1e-1
+  momentum: 0.9
+  weight_decay: 5e-4
+  dampening: 0
+  nesterov: False
+optimizer_a3m:
+  name: SGD
+  lr: 1e-2
+  momentum: 0.9
+  weight_decay: 0
+  dampening: 0
+  nesterov: False
+# Learning rate scheduler. Either "linear", "step", "plateau", "cosine",
+# "cosine_restart", or "none".
+scheduler_cls:
+  name: multistep
+  milestones: [75, 90]
+  gamma: 0.1
+scheduler_a3m:
+  name: multistep
+  milestones: [40, 75, 90]
+  gamma: 0.1
+#
+# Adam Optimizer's specific parameters.
+Adam:
+  # Coefficients used for computing running averages of gradient and its square.
+  betas: [0.5, 0.999]
+  weight_decay: 0
+#
+# Adam Optimizer's specific parameters.
+AdamW:
+  # Coefficients used for computing running averages of gradient and its square.
+  betas: [0.5, 0.999]
+  weight_decay: 5e-5
+#
+# SGD Optimizer's specific parameters.
+SGD:
+  # Momentum factor for improving convergence speed.
+  momentum: 0.9
+  # Weight decay
+  weight_decay: 5e-4
+  # Dampening for momentum.
+  dampening: 0
+  # Nesterov momentum
+  nesterov: False
+
+# Liner Scheduler's specific parameters
+Linear:
+  start_factor: 0.3
+  end_factor: 1
+  total_iters: 10
+#
+# Step Scheduler's specific parameters
+Step:
+  step_size: 30
+  gamma: 0.1
+# MultiStep Scheduler's specific parameters
+MultiStep:
+  milestones: [75, 90]
+  gamma: 0.1
+#
+# Plateau Scheduler's specific parameters
+Plateau:
+  mode: min
+  factor: 0.5
+  threshold: 0.01
+  patience: 10
+#
+# Cosine Scheduler's specific parameters
+Cosine:
+  T_max: 200
+  eta_min: 1e-5
+#
+# Cosine_Restart Scheduler's specific parameters
+Cosine_Restart:
+  T_0: 5
+  T_mult: 2
+  eta_min: 1e-6
+  last_epoch: -1
+
+
+########################
+# Loss characteristics #
+########################
+loss_classifier:
+  w_cls: 0
+  type_cls: CE
+
+loss_trades:
+  # `w` adds a weight to all loss components of TRADES
+  # you can activate/deactivate TRADES loss by setting `w` to `1` or `none`
+  weight: 1
+  w_ce: 1.0
+  beta: 6.0
+
+loss_mart:
+  # `w` adds a weight to all loss components of MART
+  # you can activate/deactivate MART loss by setting `w` to `1` or `none`
+  weight: none
+  w_ce: 1.0
+  w_margin: 1.0
+  beta: 6.0
+
+loss_a3m:
+  # classification loss
+  w_cls: none
+  type_cls: CE
+  temp_cls: 1
+  # non-targeted classification attack
+  w_cls_nt: none
+  type_cls_nt: CE
+  temp_cls_nt: 1
+  # ranking loss att vs amp (`logits` or `conf`)
+  w_rank: 1
+  type_rank: ce
+  margin_rank: 0
+  temp_rank: 1
+  # contrastive loss (margin, softplus, logistic, cosine, l2)
+  w_contrastive: 5
+  type_contrastive: cosine
+  margin_contrastive: 0.05
+  temp_contrastive: 10
+
+########################
+# Data characteristics #
+########################
+# Name of the dataset. Available ones are: imagenet
+dataset: imagenet
+# Path to the dataset
+input: NO_DEFAULT
+# Batch size
+batch_size: 128
+# Max number of images for training/test. Set it to `-1` if there is no limit,
+# in which case all combination of source/target pair would be used. The pair
+# images are made sure to belong to two different classes.
+train_max_img: -1
+test_max_img: -1
+# Image IDs for visualization.
+viz_dict:
+  cifar10:
+    0: [162, 911]
+  cifar100:
+    34: [33]
+  tinyimagenet:
+    22:  [6]
+
+
+###########
+# Preload #
+###########
+# The path to the previously pretrained models. If the path doesn't exist, the
+# model would be trained from the beginning.
+resume_path: checkpoints
+# Specify which pretrained model to use. `resume_path` can contain multiple
+# pretrained model files. They all have the same name expect for the epoch
+# number. If `resume_epoch` is set to 0, no weights would be loaded. If set to
+# a positive number, the corresponding weights would be loaded (if existing). 
+# If set to a negative number, the file with the biggest epoch number would be
+# loaded (if existing).
+resume_epoch: -1

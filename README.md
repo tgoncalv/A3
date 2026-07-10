@@ -21,24 +21,101 @@
 
 ---
 
-This repository is the official implementation of **Improving Adversarial Robustness via Activation Amplification and Attenuation**.
+Official implementation of **Improving Adversarial Robustness via Activation Amplification and Attenuation**.
 
-> **Release status:** Code, pretrained models, and usage instructions will be released upon publication.
+A3 is a lightweight plug-in module for adversarial robustness. It learns to amplify and attenuate activations with a shared scaling mechanism, using amplification as a negative reference and attenuation for robust prediction.
 
-## Code
+## Installation
 
-Please watch this repository for release updates.
+Create a Python 3.9 environment with conda:
+
+```bash
+conda create -n a3 python=3.9
+conda activate a3
+```
+
+Then install the dependencies with:
+
+```bash
+pip install -r requirements.txt
+```
+
+Alternatively, you can use Poetry:
+
+```bash
+poetry install
+```
+
+## Configuration
+
+Experiment YAML files live in `A3/cfg/` and follow this naming pattern:
+
+```text
+A3/cfg/{dataset}_{model}_{training_strategy}.yaml
+```
+
+Available values:
+
+- `dataset`: `cifar10`, `cifar100`, `tinyimagenet`
+- `model`: `resnet18`, `wideresnet3410`
+- `training_strategy`: `AT`, `TRADES`, `MART`
+
+## Training
+
+Example:
+
+```bash
+./train.sh \
+  --gpu 0 \
+  --dataset cifar10 \
+  --input /path/to/cifar10/ \
+  --output output/ \
+  --yaml ./A3/cfg/cifar10_resnet18_AT.yaml
+```
+
+Arguments:
+
+- `--gpu`: GPU id exposed through `CUDA_VISIBLE_DEVICES`.
+- `--dataset`: dataset name (`cifar10`, `cifar100`, or `tinyimagenet`).
+- `--input`: path to the selected dataset.
+- `--output`: directory where logs, samples, and checkpoints are written.
+- `--yaml`: experiment configuration file.
+
+## Evaluation
+
+Example:
+
+```bash
+./test.sh \
+  --gpu 0 \
+  --dataset cifar10 \
+  --input /path/to/cifar10/ \
+  --output output/ \
+  --yaml ./A3/cfg/cifar10_resnet18_AT.yaml
+```
+
+Arguments:
+
+- `--gpu`: GPU id exposed through `CUDA_VISIBLE_DEVICES`.
+- `--dataset`: dataset name (`cifar10`, `cifar100`, or `tinyimagenet`).
+- `--input`: path to the selected dataset.
+- `--output`: directory where logs and evaluation artifacts are written.
+- `--yaml`: experiment configuration file.
+
+Checkpoints are selected from the `resume_path` and `resume_epoch` fields in the YAML file. With the default `resume_epoch: -1`, evaluation loads the best checkpoint when available, otherwise it falls back to the latest numbered checkpoint.
+
+## Pretrained Models
+
+> 🚧 **WIP**: Pretrained weights are planned to be distributed through Hugging Face. 🚧
 
 ## Citation
 
-The BibTeX citation will be updated upon publication.
-
 ```bibtex
-@inproceedings{goncalves2026a3,
-  title     = {Improving Adversarial Robustness via Activation Amplification and Attenuation},
-  author    = {},
-  booktitle = {},
-  year      = {2026}
+@article{goncalves2026a3,
+  title={Improving Adversarial Robustness via Activation Amplification and Attenuation},
+  author={Gonçalves, Taïga and Huang, Yongsong and Miyazaki, Tomo and Omachi, Shinichiro},
+  journal={arXiv preprint arXiv:2606.27784},
+  year={2026}
 }
 ```
 
