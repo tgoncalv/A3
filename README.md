@@ -13,7 +13,7 @@
 
 <sup>1</sup>Tohoku University
 
-<img src="https://img.shields.io/badge/ECCV-2026-005BBB?.svg" alt="ECCV 2026">
+<a href="https://eccv.ecva.net/virtual/2026/poster/3522"><img src="https://img.shields.io/badge/ECCV-2026-005BBB?.svg" alt="ECCV 2026"></a>
 &nbsp;&nbsp;<a href="https://arxiv.org/abs/2606.27784"><img src="https://img.shields.io/badge/arXiv-2606.27784-b31b1b.svg" alt="arXiv:2606.27784"></a>
 &nbsp;&nbsp;<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License"></a>
 
